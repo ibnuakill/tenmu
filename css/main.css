@@ -1,0 +1,223 @@
+/* =====================================================
+   MAIN.CSS - Global Styling for TenMu
+   ===================================================== */
+
+:root {
+  --primary-color: #343a40;
+  --secondary-color: #0d6efd;
+  --danger-color: #dc3545;
+  --success-color: #198754;
+  --warning-color: #ffc107;
+  --dark-color: #212529;
+  --light-color: #f8f9fa;
+  --text-color: #333;
+  --border-color: #dee2e6;
+  --shadow-color: rgba(0, 0, 0, 0.1);
+  --font-family: "Poppins", sans-serif;
+}
+
+/* ===== GLOBAL ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  font-family: var(--font-family);
+  color: var(--text-color);
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--light-color);
+  margin: 0;
+}
+
+main {
+  flex: 1;
+}
+
+/* ===== CONTAINER ===== */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  background-color: var(--primary-color) !important;
+  padding: 1rem 2rem;
+  box-shadow: 0 2px 4px var(--shadow-color);
+}
+
+.navbar-brand {
+  font-size: 1.5rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: white !important;
+}
+
+.navbar-brand:hover {
+  color: var(--secondary-color) !important;
+}
+
+.nav-link {
+  font-size: 0.95rem;
+  margin: 0 0.5rem;
+  transition: color 0.3s ease;
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--secondary-color) !important;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  background: #1a1a1a; /* Solid background */
+  color: #fff;
+  margin-top: auto;
+  padding: 3rem 0;
+  position: relative;
+  z-index: 10;
+}
+
+.footer a {
+  transition: color 0.3s ease;
+}
+
+.footer a:hover {
+  color: var(--secondary-color) !important;
+}
+
+.footer .social-icons a {
+  transition:
+    transform 0.3s ease,
+    color 0.3s ease;
+}
+
+.footer .social-icons a:hover {
+  transform: scale(1.2);
+}
+
+/* ===== BUTTONS ===== */
+.btn {
+  border-radius: 8px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px var(--shadow-color);
+}
+
+.btn-primary {
+  background-color: var(--secondary-color);
+  border-color: var(--secondary-color);
+}
+
+.btn-primary:hover {
+  background-color: #0b5ed7;
+  border-color: #0b5ed7;
+}
+
+/* ===== CARDS ===== */
+.card {
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px var(--shadow-color);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 16px var(--shadow-color);
+}
+
+.card-custom {
+  border-radius: 15px;
+  overflow: hidden;
+  background-color: white;
+}
+
+.card-custom img {
+  border-top-left-radius: 15px;
+  border-top-right-radius: 15px;
+  height: 200px;
+  object-fit: cover;
+}
+
+.card-custom .card-body {
+  padding: 20px;
+  text-align: center;
+}
+
+/* ===== FORMS ===== */
+.form-control,
+.form-select {
+  border-radius: 8px;
+  border-color: var(--border-color);
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--secondary-color);
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+}
+
+.form-label {
+  font-weight: 500;
+  color: var(--text-color);
+  margin-bottom: 0.5rem;
+}
+
+/* ===== ALERTS ===== */
+.alert {
+  border-radius: 8px;
+  border: none;
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 1rem;
+  }
+
+  .navbar-brand {
+    font-size: 1.25rem;
+  }
+
+  .nav-link {
+    margin: 0.25rem 0;
+  }
+
+  .card-custom img {
+    height: 150px;
+  }
+}

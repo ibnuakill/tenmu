@@ -1,0 +1,307 @@
+/* =====================================================
+   ADMIN.CSS - Clean Rewrite
+   ===================================================== */
+
+/* Override main.css body flex that breaks admin layout */
+body.admin-body {
+  display: block !important;
+}
+
+/* ===== LAYOUT ===== */
+.admin-layout {
+  display: flex;
+  flex-direction: row;
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* ===== SIDEBAR ===== */
+.admin-sidebar {
+  background: linear-gradient(180deg, #2c3e50 0%, #34495e 100%);
+  color: white;
+  width: 250px;
+  min-height: 100vh;
+  flex-shrink: 0;
+  overflow-y: auto;
+  box-shadow: 2px 0 8px rgba(0,0,0,0.15);
+}
+
+.admin-sidebar-header {
+  padding: 1.5rem;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.admin-sidebar-header h5 {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.admin-sidebar-menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.admin-sidebar-menu li { margin: 0; }
+
+.admin-sidebar-menu a {
+  display: block;
+  padding: 0.75rem 1.5rem;
+  color: rgba(255,255,255,0.8);
+  text-decoration: none;
+  transition: all 0.3s ease;
+  border-left: 3px solid transparent;
+}
+
+.admin-sidebar-menu a:hover,
+.admin-sidebar-menu a.active {
+  background-color: rgba(0,0,0,0.2);
+  color: white;
+  border-left-color: #0d6efd;
+  padding-left: 1.75rem;
+}
+
+.admin-sidebar-menu i {
+  margin-right: 0.75rem;
+  width: 1.2rem;
+}
+
+/* ===== MAIN AREA ===== */
+.admin-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow-x: hidden;
+}
+
+/* ===== NAVBAR ===== */
+.admin-navbar {
+  background: white;
+  border-bottom: 1px solid #dee2e6;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  flex-shrink: 0;
+}
+
+.admin-navbar-brand {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.admin-navbar-user {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.admin-navbar-user .dropdown-toggle {
+  text-decoration: none;
+  color: #333;
+}
+
+/* ===== CONTENT ===== */
+.admin-content {
+  flex: 1;
+  padding: 2rem;
+  background: #f8f9fa;
+}
+
+/* ===== PAGE HEADER ===== */
+.page-header {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 8px;
+  margin-bottom: 2rem;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.page-header h1 {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #333;
+}
+
+.page-header-actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+/* ===== STATS GRID ===== */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.stat-card {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.stat-icon {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  color: #0d6efd;
+}
+
+.stat-label {
+  font-size: 0.9rem;
+  color: #999;
+  margin: 0;
+  font-weight: 500;
+}
+
+.stat-value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #333;
+  margin: 0.5rem 0 0;
+}
+
+/* ===== TABLES ===== */
+.table-card {
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.table-card .table { margin: 0; font-size: 0.9rem; }
+.table-card thead { background: #f8f9fa; border-bottom: 2px solid #dee2e6; }
+.table-card th { font-weight: 600; padding: 1rem; color: #333; }
+.table-card td { padding: 1rem; vertical-align: middle; }
+.table-card tbody tr:hover { background-color: #f8f9fa; }
+
+.table-actions { display: flex; gap: 0.5rem; }
+.table-actions .btn { padding: 0.4rem 0.75rem; font-size: 0.85rem; }
+
+/* ===== FORMS ===== */
+.form-card {
+  background: white;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.form-group { margin-bottom: 1.5rem; }
+
+.form-group label {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  display: block;
+  color: #333;
+}
+
+/* ===== MOBILE OVERLAY ===== */
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  z-index: 1040;
+  backdrop-filter: blur(2px);
+}
+
+.sidebar-overlay.show { display: block; }
+
+/* ===== SIDEBAR CLOSE BTN (mobile only) ===== */
+.sidebar-close-btn {
+  display: none;
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  background: rgba(255,255,255,0.15);
+  border: none;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+  z-index: 10;
+}
+
+.sidebar-close-btn:hover { background: rgba(255,255,255,0.3); }
+
+/* ===== MOBILE ===== */
+@media (max-width: 768px) {
+  .admin-sidebar {
+    position: fixed;
+    top: 0;
+    left: -270px;
+    z-index: 1055;
+    height: 100vh;
+    width: 260px;
+    min-height: unset;
+    transition: left 0.3s ease-in-out;
+    box-shadow: 4px 0 20px rgba(0,0,0,0.4);
+  }
+
+  .admin-sidebar.show {
+    left: 0;
+  }
+
+  .admin-main {
+    width: 100%;
+  }
+
+  .admin-content {
+    padding: 1rem;
+  }
+
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  .page-header-actions { width: 100%; }
+  .page-header-actions .btn { width: 100%; }
+
+  .stats-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .admin-navbar {
+    padding: 0.75rem 1rem;
+  }
+
+  .sidebar-close-btn { display: flex; }
+
+  /* Ensure table scrolls instead of squashing */
+  .table-responsive table {
+    min-width: 600px;
+  }
+}
+
+@media (max-width: 480px) {
+  .stats-grid { grid-template-columns: 1fr; }
+  .table-responsive table {
+    min-width: 500px;
+  }
+}

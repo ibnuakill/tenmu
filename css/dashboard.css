@@ -1,0 +1,202 @@
+/* =====================================================
+   DASHBOARD.CSS - Styling for User Dashboard
+   ===================================================== */
+
+.dashboard-container {
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+    url("../img/background.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  display: flex;
+  flex-direction: column;
+}
+
+.dashboard-content {
+  padding: 3rem 0 5rem 0; /* More bottom padding */
+  flex: 1;
+}
+
+.dashboard-header {
+  text-align: center;
+  margin-bottom: 3rem;
+  animation: fadeIn 0.6s ease;
+}
+
+.dashboard-header h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 1rem;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.dashboard-header p {
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== UMKM CARDS ===== */
+.umkm-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.umkm-card {
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+  animation: cardSlideUp 0.5s ease forwards;
+  opacity: 0;
+}
+
+@keyframes cardSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.umkm-card:nth-child(1) {
+  animation-delay: 0.1s;
+}
+.umkm-card:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.umkm-card:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.umkm-card:nth-child(4) {
+  animation-delay: 0.4s;
+}
+.umkm-card:nth-child(5) {
+  animation-delay: 0.5s;
+}
+.umkm-card:nth-child(6) {
+  animation-delay: 0.6s;
+}
+
+.umkm-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+}
+
+.umkm-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+}
+
+.umkm-card-body {
+  padding: 1.5rem;
+}
+
+.umkm-name {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 0.5rem;
+}
+
+.umkm-description {
+  font-size: 0.9rem;
+  color: #666;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+  min-height: 2.7em;
+}
+
+.umkm-buttons {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.umkm-buttons .btn {
+  flex: 1;
+  padding: 0.6rem 0.75rem;
+  font-size: 0.85rem;
+  border-radius: 6px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-route {
+  background-color: #0d6efd;
+  color: white;
+  border: none;
+}
+
+.btn-route:hover {
+  background-color: #0b5ed7;
+  color: white;
+  transform: translateY(-2px);
+}
+
+/* ===== EMPTY STATE ===== */
+.empty-state {
+  text-align: center;
+  padding: 3rem;
+  color: white;
+}
+
+.empty-state-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  opacity: 0.7;
+}
+
+.empty-state-text {
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .dashboard-container {
+    background-attachment: scroll;
+  }
+
+  .dashboard-header h2 {
+    font-size: 1.75rem;
+  }
+
+  .dashboard-header p {
+    font-size: 1rem;
+  }
+
+  .umkm-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .umkm-buttons {
+    flex-direction: column;
+  }
+
+  .umkm-buttons .btn {
+    width: 100%;
+  }
+}

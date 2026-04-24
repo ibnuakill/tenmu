@@ -1,0 +1,21 @@
+# Database config (Recommended to ignore if using real passwords)
+# config/config.php
+
+# Environment files
+.env
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE files
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Temporary files
+tmp/
+temp/
